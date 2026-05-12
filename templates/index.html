@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NetInfo - Network Information Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'DM Sans', sans-serif;
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 20px 30px;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .card {
+            background-color: #1e1e1e;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+            text-align: center;
+        }
+
+        .card .icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .card .label {
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .refresh-btn {
+            display: block;
+            margin: 30px auto;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 8px;
+            background-color: #6200ee;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .refresh-btn:hover {
+            background-color: #3700b3;
+        }
+
+        @media(max-width:600px) {
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>{{ ip_info.ip }}</h1>
+        <p>Your current IP address</p>
+    </header>
+
+    <div class="card-grid">
+        <div class="card">
+            <div class="icon">🏙️</div>
+            <div class="label">City & Region</div>
+            <div>{{ ip_info.city }}, {{ ip_info.region }}</div>
+        </div>
+        <div class="card">
+            <div class="icon">🌍</div>
+            <div class="label">Country</div>
+            <div>{{ ip_info.country_name }}</div>
+        </div>
+        <div class="card">
+            <div class="icon">💻</div>
+            <div class="label">ISP / Org</div>
+            <div>{{ ip_info.org }}</div>
+        </div>
+        <div class="card">
+            <div class="icon">⏰</div>
+            <div class="label">Timezone</div>
+            <div>{{ ip_info.timezone }}</div>
+        </div>
+        <div class="card">
+            <div class="icon">📍</div>
+            <div class="label">Coordinates</div>
+            <div>{{ ip_info.latitude }}, {{ ip_info.longitude }}</div>
+        </div>
+        <div class="card">
+            <div class="icon">💰</div>
+            <div class="label">Currency</div>
+            <div>{{ ip_info.currency }}</div>
+        </div>
+        <div class="card">
+            <div class="icon">🗣️</div>
+            <div class="label">Languages</div>
+            <div>{{ ip_info.languages }}</div>
+        </div>
+    </div>
+
+    <button class="refresh-btn" onclick="location.reload()">Refresh</button>
+</body>
+
+</html>
